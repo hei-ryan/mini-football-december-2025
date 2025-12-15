@@ -1,0 +1,56 @@
+import java.util.Objects;
+
+public class Player {
+    private Integer id;
+    private String name;
+    private PlayerPositionEnum position;
+    private Team team;
+
+    public String getTeamName() {
+        throw new RuntimeException("Not supported yet.");
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public PlayerPositionEnum getPosition() {
+        return position;
+    }
+
+    public void setPosition(PlayerPositionEnum position) {
+        this.position = position;
+    }
+
+    public Team getTeam() {
+        return team;
+    }
+
+    public void setTeam(Team team) {
+        this.team = team;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Player player = (Player) o;
+        return Objects.equals(id, player.id) && Objects.equals(name, player.name) && position == player.position && Objects.equals(team, player.team);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, name, position, team);
+    }
+}
