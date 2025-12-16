@@ -2,12 +2,13 @@ import java.util.Objects;
 
 public class Player {
     private Integer id;
+    private Integer age;
     private String name;
     private PlayerPositionEnum position;
     private Team team;
 
     public String getTeamName() {
-        throw new RuntimeException("Not supported yet.");
+        return team == null ? null : team.getName();
     }
 
     public Integer getId() {
@@ -16,6 +17,14 @@ public class Player {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public Integer getAge() {
+        return age;
+    }
+
+    public void setAge(Integer age) {
+        this.age = age;
     }
 
     public String getName() {
@@ -52,5 +61,16 @@ public class Player {
     @Override
     public int hashCode() {
         return Objects.hash(id, name, position, team);
+    }
+
+    @Override
+    public String toString() {
+        return "Player{" +
+                "position=" + position +
+                ", name='" + name + '\'' +
+                ", age=" + age +
+                ", id=" + id +
+                ", teamName=" + getTeamName() +
+                '}';
     }
 }

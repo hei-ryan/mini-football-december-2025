@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -6,6 +7,18 @@ public class Team {
     private String name;
     private ContinentEnum continent;
     private List<Player> players;
+
+
+    public Team() {
+
+    }
+
+    public Team(Integer id, String name, ContinentEnum continent, List<Player> players) {
+        this.id = id;
+        this.name = name;
+        this.continent = continent;
+        this.players = players;
+    }
 
     public Integer getPlayersCount() {
         throw new RuntimeException("Not supported yet.");
@@ -40,6 +53,12 @@ public class Team {
     }
 
     public void setPlayers(List<Player> players) {
+        if (players == null) {
+            players = new ArrayList<>();
+        }
+        for (int i = 0; i < players.size(); i++) {
+            players.get(i).setTeam(this);
+        }
         this.players = players;
     }
 
@@ -53,5 +72,16 @@ public class Team {
     @Override
     public int hashCode() {
         return Objects.hash(id, name, continent, players);
+    }
+
+
+    @Override
+    public String toString() {
+        return "Team{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", continent=" + continent +
+                ", players=" + players +
+                '}';
     }
 }
