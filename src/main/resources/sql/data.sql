@@ -5,7 +5,7 @@ values (1, 'Real Madrid CF', 'EUROPA'),
        (4, 'Al Ahly SC', 'AFRICA'),
        (5, 'Inter Miami CF', 'AMERICA');
 
-insert into player(id, name, age, postion, team_id)
+insert into player(id, name, age, position, team_id)
 values (1, 'Thibaut Courtois', 32, 'GK', 1),
        (2, 'Dani Carvajal', 33, 'DEF', 1),
        (3, 'Jude Bellingham', 32, 'MIDF', 1),
