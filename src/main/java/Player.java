@@ -4,6 +4,16 @@ public class Player {
     private Integer id;
     private Integer age;
     private String name;
+    private Integer goalNb;
+
+    public Integer getGoalNb() {
+        return goalNb;
+    }
+
+    public void setGoalNb(Integer goalNb) {
+        this.goalNb = goalNb;
+    }
+
     private PlayerPositionEnum position;
     private Team team;
 
@@ -66,10 +76,11 @@ public class Player {
     @Override
     public String toString() {
         return "Player{" +
-                "position=" + position +
-                ", name='" + name + '\'' +
+                "id=" + id +
                 ", age=" + age +
-                ", id=" + id +
+                ", name='" + name + '\'' +
+                ", goalNb=" + goalNb +
+                ", position=" + position +
                 ", teamName=" + getTeamName() +
                 '}';
     }

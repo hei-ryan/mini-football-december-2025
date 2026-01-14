@@ -11,10 +11,15 @@ create table team
 
 create type position_enum as enum ('GK', 'DEF', 'MIDF', 'STR');
 
-create table player(
-    id serial constraint  player_pk primary key ,
-    name varchar(255),
-    age int,
+create table player
+(
+    id       serial
+        constraint player_pk primary key,
+    name     varchar(255),
+    age      int,
     position position_enum,
-    team_id int references team(id)
+    team_id  int references team (id)
 );
+
+alter table player
+    add column if not exists goal_nb int;

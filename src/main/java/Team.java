@@ -84,4 +84,16 @@ public class Team {
                 ", players=" + players +
                 '}';
     }
+
+    public Integer getPlayerGoals() {
+        int goals = 0;
+        for (int i = 0; i < players.size(); i++) {
+            Integer goal = players.get(i).getGoalNb();
+            if(goal == null) {
+                throw new RuntimeException("Erreur ...");
+            }
+            goals = goals + players.get(i).getGoalNb();
+        }
+        return goals;
+    }
 }

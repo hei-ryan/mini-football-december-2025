@@ -6,5 +6,6 @@ public class Main {
         Team team = dataRetriever.findTeamById(1);
 
         System.out.println(team);
+        System.out.println(team.getPlayerGoals());
     }
 }

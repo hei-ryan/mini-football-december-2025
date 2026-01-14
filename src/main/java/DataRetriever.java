@@ -40,7 +40,10 @@ public class DataRetriever {
         DBConnection dbConnection = new DBConnection();
         Connection connection = dbConnection.getConnection();
         try {
-            PreparedStatement preparedStatement = connection.prepareStatement("select id, name, age, position from player where team_id = ?");
+            PreparedStatement preparedStatement = connection.prepareStatement(
+                    """
+                            select id, name, age, position, goal_nb from player where team_id = ?
+                            """);
             preparedStatement.setInt(1, idTeam);
             ResultSet resultSet = preparedStatement.executeQuery();
             while (resultSet.next()) {
@@ -49,6 +52,7 @@ public class DataRetriever {
                 player.setName(resultSet.getString("name"));
                 player.setAge(resultSet.getInt("age"));
                 player.setPosition(PlayerPositionEnum.valueOf(resultSet.getString("position")));
+                player.setGoalNb(resultSet.getObject("goal_nb") == null ? null : resultSet.getInt("goal_nb"));
                 players.add(player);
             }
         } catch (SQLException e) {
